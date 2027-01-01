@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Noai-oss", email = "jiuwoxiao@outlook.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = []
 
 [build-system]
