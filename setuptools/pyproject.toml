@@ -1,12 +1,12 @@
 [project]
 name = "dot-pth-attack"
 dynamic = ["version"]
-description = "Add your description here"
+description = "A minimal example of Python .pth file handling with setuptools."
 readme = "README.md"
 authors = [
     { name = "Noai-oss", email = "jiuwoxiao@outlook.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = []
 
 [build-system]
@@ -17,7 +17,8 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools_scm]
-version_file = "src/pth_attack_demo/_version.py"
+root = ".."
+version_file = "src/dot_pth_attack/_version.py"
 version_file_template = '''
 # This file is generated at build time. Do not edit manually.
 __version__ = "{version}"
@@ -30,4 +31,9 @@ dev = [
 ]
 
 [tool.uv]
-cache-keys = [{ file = "pyproject.toml" }, { file = "attack.pth" }, { git = { commit = true, tags = true } }]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "setup.py" },
+    { file = "attack.pth" },
+    { git = { commit = true, tags = true } },
+]
