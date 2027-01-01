@@ -1,16 +1,23 @@
-# dot-pth-attack with setuptools
+# dot-pth-attack
 
-[`setup.py`](setup.py) customizes the setuptools commands for source
-distributions, wheels and editable wheels. [`pyproject.toml`](pyproject.toml)
-defines the package metadata and configures `setuptools-scm`.
+> [!NOTE]
+> Build systems: **setuptools** | [`Hatchling`](../hatchling/README.md)
 
-From this directory in a Git clone, run the demo in a temporary environment.
+A minimal demo showing how a Python package can automatically install a `.pth` file.
 
-```sh
-uv run --isolated --locked python -c "print('script started')"
+## Usage
+
+```bash
+cd setuptools
+uv run --isolated python
 ```
 
-The [`attack.pth`](attack.pth) file prints `attach success!` at Python startup.
-Use this example only in an isolated environment you control.
+If `attach success!` is printed, `attack.pth` was installed and loaded by Python.
 
-[Compare both backends](../README.md) · [Git-based versioning](../VERSIONING.md)
+## How it works
+
+`setup.py` customizes setuptools build commands to include `attack.pth` in sdists, wheels, and editable wheels.
+
+## Note
+
+For security research and learning only. Do not use in unauthorized environments.

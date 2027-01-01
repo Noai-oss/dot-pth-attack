@@ -1,17 +1,30 @@
-# dot-pth-attack with Hatchling
+# dot-pth-attack
 
-[`pyproject.toml`](pyproject.toml) defines the build targets. The wheel target
-uses `force-include` to map files to their destinations. The `artifacts` lists
-include generated files such as `_version.py`. The version hook writes that
-file using the version from `uv-dynamic-versioning`.
+> [!NOTE]
+> Build systems: [`setuptools`](../setuptools/README.md) | **Hatchling**
 
-From this directory in a Git clone, run the demo in a temporary environment.
+A minimal demo showing how a Python package can automatically install a `.pth` file.
 
-```sh
-uv run --isolated --locked python -c "print('script started')"
+## Usage
+
+```bash
+cd hatchling
+uv run --isolated python
 ```
 
-The [`attack.pth`](attack.pth) file prints `attach success!` at Python startup.
-Use this example only in an isolated environment you control.
+If `attach success!` is printed, `attack.pth` was installed and loaded by Python.
 
-[Compare both backends](../README.md) · [Git-based versioning](../VERSIONING.md)
+## How it works
+
+```toml
+[tool.hatch.build.targets.wheel.force-include]
+"attack.pth" = "attack.pth"
+```
+
+`force-include` maps `attack.pth` to the wheel root, so it installs to `site-packages/attack.pth`.
+
+`artifacts` includes extra build files like `_version.py`; it does not set file locations inside the wheel.
+
+## Note
+
+For security research and learning only. Do not use in unauthorized environments.
