@@ -36,9 +36,8 @@ either directory can change both development versions.
 
 ## Check a build
 
-From either project directory in a Git clone, start
-`uv run --isolated --locked python` and compare the generated module with
-the installed distribution metadata.
+In either project directory, run `uv sync` and then `uv run python`.
+Compare the generated version with the installed distribution metadata.
 
 ```python
 from importlib.metadata import version
