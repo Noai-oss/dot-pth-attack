@@ -1,1 +1,1 @@
-import os; print("attach success!")
+import sys; print("attach success!", file=sys.stderr)

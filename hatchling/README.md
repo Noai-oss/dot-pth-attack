@@ -9,7 +9,8 @@ A minimal demo showing how a Python package can automatically install a `.pth` f
 
 ```bash
 cd hatchling
-uv run --isolated python
+uv sync
+uv run python
 ```
 
 If `attach success!` is printed, `attack.pth` was installed and loaded by Python.
